@@ -1,7 +1,15 @@
-﻿﻿# Installs the "עזרה מאילן" desktop shortcut on the parents' computer (Hebrew window, no console).
+﻿# Installs the "עזרה מאילן" desktop shortcut on the parents' computer (Hebrew window, no console).
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
+
+# any unexpected error: show it in a window and keep a log, instead of closing silently
+trap {
+    $msg = "$($_.Exception.Message)`n(שורה $($_.InvocationInfo.ScriptLineNumber))"
+    try { Set-Content -Path (Join-Path $env:TEMP 'IlanHelp-install-error.txt') -Value $msg -Encoding UTF8 } catch {}
+    [void][System.Windows.Forms.MessageBox]::Show("ההתקנה נעצרה בגלל שגיאה:`n`n$msg", 'עזרה מאילן – התקנה', 'OK', 'Error')
+    exit 1
+}
 
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 $dest = Join-Path $env:LOCALAPPDATA 'IlanHelp'
