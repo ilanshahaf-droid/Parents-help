@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speech bubble with a heart -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M36,32h36a8,8 0 0 1 8,8v22a8,8 0 0 1 -8,8h-18l-12,10v-10h-6a8,8 0 0 1 -8,-8v-22a8,8 0 0 1 8,-8z" />
+    <path android:fillColor="#E0563B"
+        android:pathData="M54,62c-1,-1 -12,-8 -12,-15a6,6 0 0 1 12,-2a6,6 0 0 1 12,2c0,7 -11,14 -12,15z" />
+</vector>
