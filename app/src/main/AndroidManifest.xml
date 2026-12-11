@@ -12,9 +12,9 @@
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <!-- So the app can find and open RustDesk -->
+    <!-- So the app can find and open AnyDesk -->
     <queries>
-        <package android:name="com.carriez.flutter_hbb" />
+        <package android:name="com.anydesk.anydeskandroid" />
     </queries>
 
     <application

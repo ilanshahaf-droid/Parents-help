@@ -56,7 +56,7 @@ val Ink = Color(0xFF2A211C)
 val Muted = Color(0xFF7A6E66)
 val Card = Color(0xFFFFFFFF)
 
-const val RUSTDESK = "com.carriez.flutter_hbb"
+const val ANYDESK = "com.anydesk.anydeskandroid"
 
 class MainActivity : ComponentActivity() {
     lateinit var prefs: Prefs
@@ -194,23 +194,23 @@ class MainActivity : ComponentActivity() {
 
     fun startRemote() {
         screen = "remote"
-        val id = prefs.rustdeskId
+        val id = prefs.remoteId
         thread {
             try {
                 Ntfy.text(prefs.topic, "🖥️ ${prefs.parentName} מחכה לחיבור מרחוק",
-                    (if (id.isNotBlank()) "מזהה RustDesk: $id\n\n" else "") + Diag.report(this), 5, "computer")
+                    (if (id.isNotBlank()) "מזהה AnyDesk: $id\n\n" else "") + Diag.report(this), 5, "computer")
             } catch (_: Throwable) {}
         }
-        ui.postDelayed({ if (screen == "remote") openRustDesk() }, 3500)
+        ui.postDelayed({ if (screen == "remote") openAnyDesk() }, 3500)
     }
 
-    fun openRustDesk() {
-        val i = packageManager.getLaunchIntentForPackage(RUSTDESK)
+    fun openAnyDesk() {
+        val i = packageManager.getLaunchIntentForPackage(ANYDESK)
         if (i != null) startActivity(i)
         else try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$RUSTDESK")))
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$ANYDESK")))
         } catch (_: Throwable) {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$RUSTDESK")))
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$ANYDESK")))
         }
     }
 
@@ -409,11 +409,12 @@ fun RemoteScreen(a: MainActivity) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text("מה לעשות:", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
-            Text("1. עוד רגע תיפתח האפליקציה RustDesk.", fontSize = 20.sp, color = Ink)
-            Text("2. כש$h יתחבר יופיע חלון — ${a.g("לחץ", "לחצי")} על \"אישור\" או \"התחל עכשיו\".", fontSize = 20.sp, color = Ink)
-            Text("3. ${a.g("השאר", "השאירי")} את הטלפון ו$h יסדר הכול.", fontSize = 20.sp, color = Ink)
+            Text("1. עוד רגע תיפתח האפליקציה AnyDesk.", fontSize = 20.sp, color = Ink)
+            Text("2. כש$h יתחבר יופיע חלון — ${a.g("לחץ", "לחצי")} על \"קבל\" (Accept).", fontSize = 20.sp, color = Ink)
+            Text("3. אם יופיע עוד חלון — ${a.g("לחץ", "לחצי")} על \"התחל עכשיו\".", fontSize = 20.sp, color = Ink)
+            Text("4. ${a.g("השאר", "השאירי")} את הטלפון ו$h יסדר הכול.", fontSize = 20.sp, color = Ink)
         }
-        Button(onClick = { a.openRustDesk() }, modifier = Modifier.fillMaxWidth().height(72.dp),
+        Button(onClick = { a.openAnyDesk() }, modifier = Modifier.fillMaxWidth().height(72.dp),
             shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = Calm)) {
             Text("לפתוח עכשיו", fontSize = 24.sp, fontWeight = FontWeight.Bold)
         }
@@ -446,13 +447,13 @@ fun SettingsScreen(a: MainActivity) {
     var helper by remember { mutableStateOf(p.helperName) }
     var phone by remember { mutableStateOf(p.helperPhone) }
     var topic by remember { mutableStateOf(p.topic.ifBlank { Prefs.newTopic() }) }
-    var rd by remember { mutableStateOf(p.rustdeskId) }
+    var rd by remember { mutableStateOf(p.remoteId) }
     var guides by remember { mutableStateOf(p.guidesUrl) }
 
     fun save(): Boolean {
         if (name.isBlank() || topic.isBlank()) { a.toast("צריך למלא שם ונושא התראות"); return false }
         p.parentName = name; p.female = female; p.helperName = helper.ifBlank { "אילן" }
-        p.helperPhone = phone; p.topic = topic; p.rustdeskId = rd; p.guidesUrl = guides
+        p.helperPhone = phone; p.topic = topic; p.remoteId = rd; p.guidesUrl = guides
         return true
     }
 
@@ -486,11 +487,11 @@ fun SettingsScreen(a: MainActivity) {
         }
 
         HorizontalDivider()
-        OutlinedTextField(rd, { rd = it }, label = { Text("מזהה RustDesk של הטלפון הזה (לא חובה)") },
+        OutlinedTextField(rd, { rd = it }, label = { Text("מזהה AnyDesk של הטלפון הזה (לא חובה)") },
             singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(guides, { guides = it }, label = { Text("קישור לדף מדריכים (לא חובה)") },
             singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
-        OutlinedButton(onClick = { a.openRustDesk() }) { Text("פתיחת / התקנת RustDesk") }
+        OutlinedButton(onClick = { a.openAnyDesk() }) { Text("פתיחת / התקנת AnyDesk") }
 
         Button(onClick = { if (save()) a.screen = "home" }, modifier = Modifier.fillMaxWidth().height(60.dp)) {
             Text("שמירה", fontSize = 21.sp)

@@ -31,7 +31,7 @@ class Prefs(ctx: Context) {
     var helperName: String get() = s("helperName", "אילן"); set(v) = put("helperName", v)
     var helperPhone: String get() = s("helperPhone"); set(v) = put("helperPhone", v)
     var topic: String get() = s("topic"); set(v) = put("topic", v)
-    var rustdeskId: String get() = s("rustdeskId"); set(v) = put("rustdeskId", v)
+    var remoteId: String get() = s("remoteId"); set(v) = put("remoteId", v)
     var guidesUrl: String get() = s("guidesUrl"); set(v) = put("guidesUrl", v)
 
     val configured get() = parentName.isNotBlank() && topic.isNotBlank()
