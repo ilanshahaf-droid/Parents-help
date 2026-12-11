@@ -169,7 +169,7 @@ function renderStep() {
     ${body}`;
   const img = document.getElementById('simg');
   if (img) {
-    const draw = () => drawMarks(document.getElementById('ssvg'), steps[stepIdx].marks, img.naturalWidth, img.naturalHeight, { uid: 's' });
+    const draw = () => { drawMarks(document.getElementById('ssvg'), steps[stepIdx].marks, img.naturalWidth, img.naturalHeight, { uid: 's' }); if (img.naturalHeight < img.naturalWidth * 0.45) { const h = document.querySelector('.zoomhint'); if (h) h.style.display = 'none'; } };
     img.complete ? draw() : img.addEventListener('load', draw);
   }
   nav.style.display = '';
