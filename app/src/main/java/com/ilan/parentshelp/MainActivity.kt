@@ -328,6 +328,23 @@ fun HelpScreen(a: MainActivity) {
             }
         }
 
+        if (a.sendError) Text("השליחה לא הצליחה. ${a.g("בדוק", "בדקי")} שיש אינטרנט, או ${a.g("התקשר", "התקשרי")} ל$h.",
+            color = Accent, fontSize = 18.sp, textAlign = TextAlign.Center)
+
+        Button(
+            onClick = { a.sendHelp() }, enabled = !a.sending,
+            modifier = Modifier.fillMaxWidth().height(84.dp), shape = RoundedCornerShape(26.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Green)
+        ) {
+            if (a.sending) CircularProgressIndicator(color = Color.White, modifier = Modifier.size(32.dp))
+            else Text("שליחה ל$h", fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        }
+        if (a.sendError && a.prefs.helperPhone.isNotBlank())
+            OutlinedButton(onClick = { a.callClicked() }, modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                Text("📞 להתקשר ל$h", fontSize = 21.sp)
+            }
+        Text("אפשר לשלוח מיד, או קודם להקליט / לכתוב / לצרף תמונה כאן למטה", fontSize = 16.sp, color = Muted, textAlign = TextAlign.Center)
+
         // 1. voice message
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Card).padding(20.dp),
@@ -394,21 +411,6 @@ fun HelpScreen(a: MainActivity) {
             }
         }
 
-        if (a.sendError) Text("השליחה לא הצליחה. ${a.g("בדוק", "בדקי")} שיש אינטרנט, או ${a.g("התקשר", "התקשרי")} ל$h.",
-            color = Accent, fontSize = 18.sp, textAlign = TextAlign.Center)
-
-        Button(
-            onClick = { a.sendHelp() }, enabled = !a.sending,
-            modifier = Modifier.fillMaxWidth().height(84.dp), shape = RoundedCornerShape(26.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Green)
-        ) {
-            if (a.sending) CircularProgressIndicator(color = Color.White, modifier = Modifier.size(32.dp))
-            else Text("שליחה ל$h", fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        }
-        if (a.sendError && a.prefs.helperPhone.isNotBlank())
-            OutlinedButton(onClick = { a.callClicked() }, modifier = Modifier.fillMaxWidth().height(64.dp)) {
-                Text("📞 להתקשר ל$h", fontSize = 21.sp)
-            }
     }
 }
 
@@ -429,8 +431,8 @@ fun RemoteScreen(a: MainActivity) {
         ) {
             Text("מה לעשות:", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
             Text("1. עוד רגע תיפתח האפליקציה AnyDesk.", fontSize = 20.sp, color = Ink)
-            Text("2. כש$h יתחבר יופיע חלון — ${a.g("לחץ", "לחצי")} על \"קבל\" (Accept).", fontSize = 20.sp, color = Ink)
-            Text("3. אם יופיע עוד חלון — ${a.g("לחץ", "לחצי")} על \"התחל עכשיו\".", fontSize = 20.sp, color = Ink)
+            Text("2. כש$h יתחבר יופיע חלון — ${a.g("לחץ", "לחצי")} על \"קבל\" (Accept), אם הוא מופיע.", fontSize = 20.sp, color = Ink)
+            Text("3. יופיע חלון שיתוף מסך: למעלה ${a.g("בחר", "בחרי")} \"כל המסך\" (ולא \"אפליקציה אחת\"), ואז ${a.g("לחץ", "לחצי")} \"התחל\".", fontSize = 20.sp, color = Ink, fontWeight = FontWeight.Bold)
             Text("4. ${a.g("השאר", "השאירי")} את הטלפון ו$h יסדר הכול.", fontSize = 20.sp, color = Ink)
         }
         Button(onClick = { a.openAnyDesk() }, modifier = Modifier.fillMaxWidth().height(72.dp),
