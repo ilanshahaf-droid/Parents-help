@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריכים מאילן</title>
+<meta name="theme-color" content="#FFF8F1">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fs:21px;--accent:#E0563B;--blue:#2F6FB5;--green:#2E9E6A;--ink:#2A211C;--muted:#6f645c;--bg:#FFF8F1;--card:#fff;--line:#eadfd4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;font-size:var(--fs);line-height:1.5;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 140px}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+header img{width:52px;height:52px;border-radius:14px}
+header h1{font-size:1.45em;margin:0;flex:1;line-height:1.2}
+.sizes{display:flex;gap:6px}
+.sizes button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:.95em;font-weight:700;color:var(--ink)}
+.search{width:100%;font-size:1em;font-family:inherit;padding:14px 18px;border-radius:18px;border:2px solid var(--line);background:#fff;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{font-size:.9em;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:14px}
+.gcard{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:24px;padding:18px 18px;border:2px solid var(--line);text-align:right;width:100%;color:inherit;font-size:1em}
+.gcard:active{transform:scale(.99)}
+.gicon{font-size:2em;width:64px;height:64px;flex:none;border-radius:18px;background:#FDEBE4;display:flex;align-items:center;justify-content:center}
+.gtitle{font-weight:700;font-size:1.05em;line-height:1.3}
+.gsub{color:var(--muted);font-size:.82em;margin-top:2px}
+.cat{font-size:.85em;color:var(--muted);margin:18px 4px 8px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+/* guide view */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.back{font-size:.9em;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);white-space:nowrap}
+.gt{font-size:1.25em;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.progress{display:flex;align-items:center;gap:10px;margin:8px 0 14px;color:var(--muted);font-size:.9em}
+.bar{flex:1;height:12px;background:#efe5db;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.step{background:var(--card);border-radius:26px;border:2px solid var(--line);overflow:hidden}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:1.05em;flex:none}
+.stext{display:flex;gap:14px;align-items:flex-start;padding:18px 18px 8px}
+.stext .t{font-size:1.2em;font-weight:500;line-height:1.45;white-space:pre-line}
+.tip{margin:6px 18px 16px;background:#EEF4FB;border-radius:16px;padding:12px 16px;font-size:.92em;white-space:pre-line}
+.tip b{color:var(--blue)}
+.shot{position:relative;margin:10px 16px 16px;border-radius:18px;overflow:hidden;background:#f3ede7;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
+.shot svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zoomhint{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.65em;padding:4px 10px;border-radius:99px}
+.speak{margin:0 18px 16px;font-size:.85em;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.speak.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,248,241,.96);backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:12px}
+.nav button{flex:1;font-size:1.15em;font-weight:700;padding:18px 10px;border-radius:22px;border:none}
+.next{background:var(--green);color:#fff;flex:2 !important}
+.prev{background:#fff;color:var(--ink);border:2px solid var(--line) !important}
+.prev:disabled{opacity:.35}
+.done{text-align:center;padding:30px 18px}
+.done .big{font-size:3.5em}
+.done h2{font-size:1.4em;margin:8px 0}
+.done p{color:var(--muted)}
+.zoom{position:fixed;inset:0;background:#000;z-index:10;display:none;align-items:center;justify-content:center}
+.zoom.on{display:flex}
+.zoom .box{position:relative;max-width:100%;max-height:100%}
+.zoom img{display:block;max-width:100vw;max-height:100vh}
+.zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.zoom .x{position:fixed;top:14px;left:14px;width:58px;height:58px;border-radius:50%;border:none;background:#fff;font-size:1.3em;font-weight:700}
+.loading{text-align:center;padding:60px 0;color:var(--muted)}
+</style>
+<script src="common.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">טוען…</div></div>
+<div class="nav" id="nav" style="display:none"><div class="in">
+  <button class="prev" id="prev">→ הקודם</button>
+  <button class="next" id="next">הבא ←</button>
+</div></div>
+<div class="zoom" id="zoom"><div class="box"><img id="zimg" alt=""><svg id="zsvg"></svg></div><button class="x" id="zx" aria-label="סגירה">✕</button></div>
+
+<script>
+document.head.insertAdjacentHTML('beforeend', '<style>' + MARK_CSS + '</style>');
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+let guides = [], filter = 'all', query = '', cur = null, stepIdx = 0, speaking = false;
+
+// ---- font size (remembered on this device) ----
+let fs = 21;
+try { fs = +localStorage.getItem('fs') || 21; } catch (e) {}
+function setFs(v) { fs = Math.max(17, Math.min(32, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('fs', fs); } catch (e) {} }
+setFs(fs);
+const sizeBtns = () => `<div class="sizes"><button onclick="setFs(fs-2)" aria-label="כתב קטן יותר">א-</button><button onclick="setFs(fs+2)" aria-label="כתב גדול יותר">א+</button></div>`;
+
+// ---- routing: #g=<id>&s=<step> ----
+function route() {
+  stopSpeak();
+  const h = new URLSearchParams(location.hash.slice(1));
+  const id = h.get('g');
+  if (id) openGuide(id, Math.max(0, (+h.get('s') || 1) - 1));
+  else showList();
+}
+window.addEventListener('hashchange', route);
+
+// ---- list ----
+async function showList() {
+  cur = null; nav.style.display = 'none';
+  if (!guides.length) {
+    try { guides = await listPublished(); } catch (e) { app.innerHTML = `<div class="empty">${esc(e.message)}<br><br>כדאי לבדוק שיש אינטרנט ולנסות שוב.</div>`; return; }
+  }
+  renderList();
+}
+
+function renderList() {
+  const q = query.trim();
+  const items = guides.filter(g => (filter === 'all' || g.device === filter) &&
+    (!q || (g.title + ' ' + g.summary + ' ' + g.category).includes(q)));
+  const byCat = {};
+  items.forEach(g => { (byCat[g.category || ''] = byCat[g.category || ''] || []).push(g); });
+  const cats = Object.keys(byCat).sort((a, b) => (a === '') - (b === '') || a.localeCompare(b, 'he'));
+  const card = g => `<button class="gcard" onclick="location.hash='g=${g.id}'">
+      <div class="gicon">${(DEVICES[g.device] || DEVICES.other).icon}</div>
+      <div><div class="gtitle">${esc(g.title)}</div>
+      <div class="gsub">${esc(g.summary || (DEVICES[g.device] || DEVICES.other).full)} · ${g.step_count} צעדים</div></div></button>`;
+  app.innerHTML = `
+    <header><img src="icon.png" alt=""><h1>מדריכים מאילן</h1>${sizeBtns()}</header>
+    <input class="search" id="q" placeholder="🔍 מה רוצים לעשות?" value="${esc(query)}">
+    <div class="chips">
+      ${[['all', 'הכל'], ['phone', '📱 טלפון'], ['pc', '💻 מחשב']].map(([k, n]) => `<button class="chip ${filter === k ? 'on' : ''}" onclick="filter='${k}';renderList()">${n}</button>`).join('')}
+    </div>
+    <div class="list">${items.length ? cats.map(c => (cats.length > 1 || c ? `<div class="cat">${esc(c || 'שונות')}</div>` : '') + byCat[c].map(card).join('')).join('')
+      : `<div class="empty">${guides.length ? 'לא נמצא מדריך כזה.<br>אפשר לבקש מאילן 🙂' : 'עדיין אין מדריכים.'}</div>`}</div>`;
+  const qi = document.getElementById('q');
+  qi.oninput = () => { query = qi.value; const pos = qi.selectionStart; renderList(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
+}
+
+// ---- guide ----
+async function openGuide(id, s) {
+  if (!cur || cur.id !== id) {
+    app.innerHTML = '<div class="loading">טוען את המדריך…</div>';
+    try { cur = await getPublished(id); } catch (e) { cur = null; }
+    if (!cur) { app.innerHTML = `<div class="empty">המדריך לא נמצא.<br><br><button class="back" onclick="location.hash=''">לכל המדריכים</button></div>`; return; }
+  }
+  stepIdx = Math.min(s, cur.steps.length); // == length → finish screen
+  renderStep();
+}
+
+function renderStep() {
+  const steps = cur.steps, n = steps.length;
+  const pct = n ? Math.round(Math.min(stepIdx + 1, n) / n * 100) : 100;
+  let body;
+  if (stepIdx >= n) {
+    body = `<div class="step done"><div class="big">🎉</div><h2>כל הכבוד, סיימת!</h2>
+      <p>אם משהו עדיין לא עובד, אפשר ללחוץ על 🆘 באפליקציה "עזרה מאילן".</p>
+      <button class="back" onclick="go(0)">↺ לעבור שוב מההתחלה</button></div>`;
+  } else {
+    const st = steps[stepIdx];
+    body = `<div class="step">
+      <div class="stext"><span class="num">${stepIdx + 1}</span><div class="t">${esc(st.text)}</div></div>
+      ${st.img ? `<div class="shot" onclick="zoom()"><img id="simg" src="${st.img}" alt="צילום מסך לצעד ${stepIdx + 1}"><svg id="ssvg"></svg><span class="zoomhint">🔍 להגדלה</span></div>` : ''}
+      ${st.tip ? `<div class="tip"><b>💡 טיפ:</b> ${esc(st.tip)}</div>` : ''}
+      <button class="speak ${speaking ? 'on' : ''}" id="spk" onclick="toggleSpeak()">🔊 ${speaking ? 'עצירת הקראה' : 'להקריא לי'}</button>
+    </div>`;
+  }
+  app.innerHTML = `
+    <div class="top"><button class="back" onclick="location.hash=''">→ כל המדריכים</button><div style="flex:1"></div>${sizeBtns()}</div>
+    <div class="gt">${(DEVICES[cur.device] || DEVICES.other).icon} ${esc(cur.title)}</div>
+    <div class="progress"><span>${stepIdx < n ? `צעד ${stepIdx + 1} מתוך ${n}` : 'סיום'}</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    ${body}`;
+  const img = document.getElementById('simg');
+  if (img) {
+    const draw = () => drawMarks(document.getElementById('ssvg'), steps[stepIdx].marks, img.naturalWidth, img.naturalHeight, { uid: 's' });
+    img.complete ? draw() : img.addEventListener('load', draw);
+  }
+  nav.style.display = '';
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  prev.disabled = stepIdx === 0;
+  next.textContent = stepIdx >= n ? 'סיום ✓' : (stepIdx === n - 1 ? 'סיימתי ✓' : 'הבא ←');
+  next.onclick = () => stepIdx >= n ? (location.hash = '') : go(stepIdx + 1);
+  prev.onclick = () => go(stepIdx - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (speaking && stepIdx < n) speak(steps[stepIdx]);
+}
+
+function go(i) {
+  stopSpeak(true);
+  history.replaceState(null, '', '#g=' + cur.id + '&s=' + (i + 1));
+  stepIdx = Math.max(0, Math.min(i, cur.steps.length));
+  renderStep();
+}
+
+// swipe between steps
+let sx = null;
+document.addEventListener('touchstart', e => { sx = cur ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (sx === null || document.getElementById('zoom').classList.contains('on')) return;
+  const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 80) dx > 0 ? (stepIdx < cur.steps.length && go(stepIdx + 1)) : (stepIdx > 0 && go(stepIdx - 1));
+});
+
+// ---- zoom ----
+function zoom() {
+  const st = cur.steps[stepIdx], z = document.getElementById('zoom'), zi = document.getElementById('zimg');
+  zi.src = st.img; z.classList.add('on');
+  const draw = () => drawMarks(document.getElementById('zsvg'), st.marks, zi.naturalWidth, zi.naturalHeight, { uid: 'z' });
+  zi.complete ? draw() : (zi.onload = draw);
+}
+document.getElementById('zx').onclick = document.getElementById('zoom').onclick = () => document.getElementById('zoom').classList.remove('on');
+
+// ---- read aloud ----
+function speak(st) {
+  if (!('speechSynthesis' in window)) { alert('ההקראה לא נתמכת בדפדפן הזה'); speaking = false; return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance((st.text || '') + (st.tip ? '. טיפ: ' + st.tip : ''));
+  u.lang = 'he-IL'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('he'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function toggleSpeak() { speaking = !speaking; if (speaking) speak(cur.steps[stepIdx]); else stopSpeak(); const b = document.getElementById('spk'); if (b) { b.classList.toggle('on', speaking); b.textContent = '🔊 ' + (speaking ? 'עצירת הקראה' : 'להקריא לי'); } }
+function stopSpeak(keepMode) { if ('speechSynthesis' in window) speechSynthesis.cancel(); if (!keepMode) speaking = false; }
+
+route();
+</script>
+</body>
+</html>

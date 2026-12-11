@@ -20,6 +20,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+const val GUIDES_URL = "https://ilanshahaf-droid.github.io/Parents-help/"
+
 /** Everything Ilan sets once, on the parent's phone. */
 class Prefs(ctx: Context) {
     private val p = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -32,7 +34,7 @@ class Prefs(ctx: Context) {
     var helperPhone: String get() = s("helperPhone"); set(v) = put("helperPhone", v)
     var topic: String get() = s("topic"); set(v) = put("topic", v)
     var remoteId: String get() = s("remoteId"); set(v) = put("remoteId", v)
-    var guidesUrl: String get() = s("guidesUrl"); set(v) = put("guidesUrl", v)
+    var guidesUrl: String get() = s("guidesUrl", GUIDES_URL); set(v) = put("guidesUrl", v)
 
     val configured get() = parentName.isNotBlank() && topic.isNotBlank()
 

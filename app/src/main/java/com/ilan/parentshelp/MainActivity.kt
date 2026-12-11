@@ -489,7 +489,7 @@ fun SettingsScreen(a: MainActivity) {
         HorizontalDivider()
         OutlinedTextField(rd, { rd = it }, label = { Text("מזהה AnyDesk של הטלפון הזה (לא חובה)") },
             singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(guides, { guides = it }, label = { Text("קישור לדף מדריכים (לא חובה)") },
+        OutlinedTextField(guides, { guides = it }, label = { Text("קישור לאתר המדריכים") },
             singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
         OutlinedButton(onClick = { a.openAnyDesk() }) { Text("פתיחת / התקנת AnyDesk") }
 
