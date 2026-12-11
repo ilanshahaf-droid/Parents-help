@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -71,6 +72,7 @@ class MainActivity : ComponentActivity() {
     var includeShot by mutableStateOf(true)
     var sending by mutableStateOf(false)
     var sendError by mutableStateOf(false)
+    var note by mutableStateOf("")
 
     private var recorder: MediaRecorder? = null
     private val ui = Handler(Looper.getMainLooper())
@@ -112,7 +114,7 @@ class MainActivity : ComponentActivity() {
 
     fun openHelp() {
         voiceFile = null; recSeconds = 0; shotUri = null; shotThumb = null
-        includeShot = true; sendError = false
+        includeShot = true; sendError = false; note = ""
         screen = "help"
         val perms = if (Build.VERSION.SDK_INT >= 33)
             arrayOf(Manifest.permission.READ_MEDIA_IMAGES) else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
@@ -170,9 +172,11 @@ class MainActivity : ComponentActivity() {
         val diag = Diag.report(this)
         val voice = voiceFile
         val shot = if (includeShot) shotUri else null
+        val text = note.trim()
         thread {
             val ok = try {
                 Ntfy.text(topic, "🆘 $name ${g("צריך", "צריכה")} עזרה",
+                    (if (text.isNotEmpty()) "✍️ $text\n\n" else "") +
                     (if (voice != null) "🎤 שלח${g("", "ה")} הקלטה\n" else "") +
                         (if (shot != null) "🖼️ שלח${g("", "ה")} צילום מסך\n" else "") + "\n" + diag,
                     5, "sos")
@@ -351,7 +355,22 @@ fun HelpScreen(a: MainActivity) {
             )
         }
 
-        // 2. screenshot
+        // 2. typed message
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Card).padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text("✍️ אפשר גם לכתוב", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
+            OutlinedTextField(
+                value = a.note, onValueChange = { a.note = it },
+                placeholder = { Text("מה קרה? מה צריך? (לא חובה)", fontSize = 19.sp) },
+                textStyle = TextStyle(fontSize = 21.sp), minLines = 3,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Text("טיפ: אפשר ללחוץ על המיקרופון שבמקלדת ולהגיד את המילים במקום להקליד", fontSize = 15.sp, color = Muted)
+        }
+
+        // 3. screenshot
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Card).padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)
