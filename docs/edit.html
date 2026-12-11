@@ -399,7 +399,11 @@ async function aiStep(i, btn) {
 ${s.img ? 'מצורף צילום המסך של הצעד. ' : ''}${marksTxt ? 'הסימונים שעל הצילום: ' + marksTxt + '. ' : ''}${s.text ? 'הנוסח הנוכחי: "' + s.text + '". ' : ''}
 ${STYLE}
 החזר JSON בלבד: {"text": "ההוראה לצעד הזה", "tip": "טיפ קצר ומרגיע אם יש צורך, אחרת מחרוזת ריקה"}` }];
-    if (s.img) parts.push({ inline_data: { mime_type: 'image/jpeg', data: s.img.split(',')[1] } });
+    if (s.img) {
+      let data = s.img;
+      if (!data.startsWith('data:')) { const b = await (await fetch(data)).blob(); data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }
+      parts.push({ inline_data: { mime_type: data.slice(5, data.indexOf(';')), data: data.split(',')[1] } });
+    }
     const d = JSON.parse((await gemini(parts, true)).replace(/^```json|```$/g, ''));
     s.text = d.text || s.text; if (d.tip) s.tip = d.tip;
     dirty = true; renderSteps(); document.getElementById('st' + i).scrollIntoView({ block: 'center' });
